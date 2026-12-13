@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZF GAME</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #240046, #5a189a, #9d4edd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: 900;
+    color: #7209b7;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c77dff;
+}
+
+.subtitle {
+    color: #777;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    text-align: center;
+    margin: 15px;
+}
+
+h2 {
+    color: #4a148c;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.info-box {
+    background: #f5eaff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    color: #5a189a;
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #7209b7, #9d4edd);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 12px;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px #c77dff;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    background: #f3e8ff;
+    color: #7209b7;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.progress-bg {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #9d4edd;
+    transition: 0.3s;
+}
+
+.category {
+    color: #9d4edd;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    background: #f8f3ff;
+    border: 2px solid #eadcff;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: left;
+    color: #444;
+    font-size: 15px;
+}
+
+.option:hover:not(:disabled) {
+    background: #ead5ff;
+    border-color: #9d4edd;
+}
+
+.option.correct {
+    background: #d8f8e5;
+    border-color: #22a06b;
+    color: #176b42;
+}
+
+.option.wrong {
+    background: #ffe0e0;
+    border-color: #e63946;
+    color: #b42332;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 12px;
+    display: none;
+    line-height: 1.6;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.next-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 13px;
+    background: #7209b7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    display: none;
+}
+
+.next-btn.show {
+    display: block;
+}
+
+.result-icon {
+    text-align: center;
+    font-size: 75px;
+    margin: 15px;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: 900;
+    color: #7209b7;
+    text-align: center;
+    margin: 15px;
+}
+
+.result-message {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.result-detail {
+    background: #f5eaff;
+    padding: 18px;
+    border-radius: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+    color: #5a189a;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">QUIZF <span>GAME</span></div>
+        <div class="subtitle">Play • Think • Learn</div>
+    </div>
+
+    <!-- HALAMAN AWAL -->
+    <div id="home" class="screen active">
+
+        <div class="welcome-icon">🎮</div>
+
+        <h2>Welcome to QUIZF GAME!</h2>
+
+        <p class="description">
+            Uji pengetahuanmu melalui berbagai pertanyaan
+            menarik seputar kehidupan sehari-hari.
+            Mulai dari teknologi, pendidikan, kesehatan,
+            lingkungan, hingga pengetahuan umum.
+        </p>
+
+        <div class="info-box">
+            📝 10 pertanyaan setiap permainan<br>
+            ⏱️ 20 detik untuk setiap soal<br>
+            🎯 Skor maksimal 100<br>
+            🎲 Pertanyaan diacak setiap permainan
+        </div>
+
+        <button class="main-btn" onclick="startGame()">
+            MULAI BERMAIN 🚀
+        </button>
+
+    </div>
+
+
+    <!-- HALAMAN QUIZ -->
+    <div id="quiz" class="screen">
+
+        <div class="top-info">
+            <div class="info-item" id="number">Soal 1/10</div>
+            <div class="info-item" id="timer">⏱️ 20</div>
+            <div class="info-item" id="score">Skor: 0</div>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="category" id="category"></div>
+
+        <div class="question" id="question"></div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            SOAL SELANJUTNYA →
+        </button>
+
+    </div>
+
+
+    <!-- HALAMAN HASIL -->
+    <div id="result" class="screen">
+
+        <div class="result-icon" id="resultIcon">🏆</div>
+
+        <h2>PERMAINAN SELESAI!</h2>
+
+        <div class="score" id="finalScore">0</div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-detail">
+            <div>✅ Jawaban benar: <b id="correctCount">0</b></div>
+            <div>❌ Jawaban salah: <b id="wrongCount">0</b></div>
+            <div>📚 Total pertanyaan: <b>10</b></div>
+        </div>
+
+        <button class="main-btn" onclick="startGame()">
+            🔄 MAIN LAGI
+        </button>
+
+        <br><br>
+
+        <button class="main-btn"
+            style="background:#eee;color:#7209b7"
+            onclick="showHome()">
+            KEMBALI KE BERANDA
+        </button>
+
+    </div>
+
+    <div class="footer">
+        © 2026 QUIZF GAME | Created for ICT Learning
+    </div>
+
+</div>
+
+
+<script>
+
+// BANK SOAL QUIZF GAME
+const questions = [
+
+{
+category:"Teknologi",
+question:"Apa fungsi utama dari aplikasi Google Maps?",
+options:["Mengedit foto","Menunjukkan lokasi dan rute","Membuat presentasi","Mengirim uang"],
+answer:1,
+explanation:"Google Maps digunakan untuk mencari lokasi, melihat peta, dan menentukan rute perjalanan."
+},
+
+{
+category:"Kesehatan",
+question:"Berapa lama waktu tidur yang umumnya dianjurkan untuk orang dewasa?",
+options:["2-3 jam","4-5 jam","7-9 jam","12-15 jam"],
+answer:2,
+explanation:"Orang dewasa umumnya dianjurkan tidur sekitar 7-9 jam setiap malam."
+},
+
+{
+category:"Lingkungan",
+question:"Apa tindakan yang tepat untuk mengurangi sampah plastik?",
+options:["Membakar plastik","Menggunakan tas belanja sendiri","Membuang plastik ke sungai","Menggunakan plastik sekali pakai"],
+answer:1,
+explanation:"Membawa tas belanja sendiri dapat mengurangi penggunaan kantong plastik sekali pakai."
+},
+
+{
+category:"Keuangan",
+question:"Jika kamu memiliki uang Rp50.000 dan membeli barang seharga Rp32.000, berapa kembaliannya?",
+options:["Rp12.000","Rp15.000","Rp18.000","Rp20.000"],
+answer:2,
+explanation:"Rp50.000 dikurangi Rp32.000 adalah Rp18.000."
+},
+
+{
+category:"Pendidikan",
+question:"Apa fungsi utama perpustakaan di sekolah?",
+options:["Tempat bermain","Tempat membaca dan mencari informasi","Tempat berjualan","Tempat olahraga"],
+answer:1,
+explanation:"Perpustakaan menyediakan berbagai sumber bacaan dan informasi untuk mendukung pembelajaran."
+},
+
+{
+category:"Transportasi",
+question:"Apa arti lampu lalu lintas berwarna merah?",
+options:["Jalan terus","Berhati-hati","Berhenti","Mempercepat kendaraan"],
+answer:2,
+explanation:"Lampu merah berarti pengendara harus berhenti."
+},
+
+{
+category:"Makanan",
+question:"Zat gizi yang menjadi sumber energi utama bagi tubuh adalah?",
+options:["Karbohidrat","Air","Vitamin","Mineral"],
+answer:0,
+explanation:"Karbohidrat merupakan salah satu sumber energi utama bagi tubuh."
+},
+
+{
+category:"Teknologi",
+question:"Apa kepanjangan dari Wi-Fi dalam penggunaan sehari-hari?",
+options:["Wireless Fidelity","Wide File","Window Finder","Web Finder"],
+answer:0,
+explanation:"Wi-Fi dikenal sebagai teknologi jaringan nirkabel untuk menghubungkan perangkat."
+},
+
+{
+category:"Kehidupan Sehari-hari",
+question:"Mengapa kita perlu mencuci tangan sebelum makan?",
+options:["Agar tangan harum saja","Menghilangkan kuman dan kotoran","Agar makanan lebih cepat matang","Menghemat air"],
+answer:1,
+explanation:"Mencuci tangan membantu menghilangkan kuman dan kotoran sehingga mengurangi risiko penyakit."
+},
+
+{
+category:"Lingkungan",
+question:"Manakah contoh tindakan menghemat listrik?",
+options:["Menyalakan lampu sepanjang hari","Membiarkan TV menyala","Mematikan lampu saat tidak digunakan","Membuka kulkas terus-menerus"],
+answer:2,
+explanation:"Mematikan lampu ketika tidak digunakan dapat menghemat energi listrik."
+},
+
+{
+category:"Komunikasi",
+question:"Apa yang sebaiknya dilakukan ketika menerima informasi yang belum jelas kebenarannya?",
+options:["Langsung menyebarkannya","Memeriksa sumber informasi","Mengubah isi berita","Menyebarkan ke semua grup"],
+answer:1,
+explanation:"Informasi perlu diperiksa melalui sumber tepercaya sebelum dibagikan."
+},
+
+{
+category:"Kesehatan",
+question:"Apa manfaat utama minum air putih yang cukup?",
+options:["Menjaga keseimbangan cairan tubuh","Membuat tubuh tidak membutuhkan makanan","Menggantikan waktu tidur","Menghilangkan kebutuhan olahraga"],
+answer:0,
+explanation:"Air membantu menjaga keseimbangan cairan dan mendukung fungsi tubuh."
+},
+
+{
+category:"Rumah Tangga",
+question:"Alat yang digunakan untuk mengukur suhu tubuh adalah?",
+options:["Penggaris","Termometer","Kompas","Timbangan"],
+answer:1,
+explanation:"Termometer digunakan untuk mengukur suhu, termasuk suhu tubuh."
+},
+
+{
+category:"Teknologi",
+question:"Apa fungsi utama perangkat lunak antivirus?",
+options:["Mempercepat internet","Melindungi perangkat dari malware","Memperbesar layar","Mengisi baterai"],
+answer:1,
+explanation:"Antivirus membantu mendeteksi, mencegah, dan menangani perangkat lunak berbahaya."
+},
+
+{
+category:"Keuangan",
+question:"Apa yang dimaksud dengan menabung?",
+options:["Menghabiskan uang","Menyimpan sebagian uang untuk kebutuhan mendatang","Meminjam uang","Membeli barang setiap hari"],
+answer:1,
+explanation:"Menabung berarti menyisihkan dan menyimpan uang untuk digunakan di kemudian hari."
+},
+
+{
+category:"Lingkungan",
+question:"Sampah sisa sayuran dan kulit buah termasuk jenis sampah?",
+options:["Anorganik","Elektronik","Organik","Logam"],
+answer:2,
+explanation:"Sisa sayuran dan kulit buah merupakan sampah organik karena dapat terurai secara alami."
+},
+
+{
+category:"Pendidikan",
+question:"Apa manfaat membuat jadwal belajar?",
+options:["Membuat waktu lebih teratur","Menambah pekerjaan","Menghilangkan waktu istirahat","Membuat belajar tidak terarah"],
+answer:0,
+explanation:"Jadwal belajar membantu mengatur waktu dan menentukan prioritas kegiatan."
+},
+
+{
+category:"Transportasi",
+question:"Mengapa pengendara sepeda motor perlu memakai helm?",
+options:["Agar terlihat keren","Melindungi kepala saat terjadi kecelakaan","Menghemat bahan bakar","Mempercepat perjalanan"],
+answer:1,
+explanation:"Helm membantu melindungi kepala dari cedera ketika terjadi kecelakaan."
+},
+
+{
+category:"Makanan",
+question:"Makanan yang mengandung protein antara lain?",
+options:["Telur dan ikan","Gula dan permen","Minyak goreng","Air putih"],
+answer:0,
+explanation:"Telur dan ikan merupakan contoh makanan yang mengandung protein."
+},
+
+{
+category:"Kehidupan Sehari-hari",
+question:"Apa yang sebaiknya dilakukan ketika menemukan dompet milik orang lain?",
+options:["Mengambil uangnya","Menyimpannya tanpa memberi tahu","Berusaha mengembalikannya kepada pemilik","Membuangnya"],
+answer:2,
+explanation:"Mengembalikan barang yang ditemukan merupakan tindakan jujur dan bertanggung jawab."
+},
+
+{
+category:"Teknologi",
+question:"Apa fungsi utama mesin pencari seperti Google?",
+options:["Mencari informasi di internet","Mencuci pakaian","Mengukur suhu","Mengisi daya ponsel"],
+answer:0,
+explanation:"Mesin pencari membantu pengguna menemukan informasi dari berbagai halaman internet."
+},
+
+{
+category:"Lingkungan",
+question:"Apa yang dimaksud dengan daur ulang?",
+options:["Membuang semua sampah","Mengolah kembali barang bekas menjadi barang berguna","Membakar sampah","Menimbun sampah di sungai"],
+answer:1,
+explanation:"Daur ulang adalah proses mengolah kembali bahan bekas agar dapat dimanfaatkan."
+},
+
+{
+category:"Komunikasi",
+question:"Apa sikap yang baik ketika seseorang sedang berbicara?",
+options:["Memotong pembicaraan","Bermain ponsel terus","Mendengarkan dengan baik","Meninggalkan tempat"],
+answer:2,
+explanation:"Mendengarkan dengan baik merupakan bentuk sikap menghargai orang lain."
+},
+
+{
+category:"Rumah Tangga",
+question:"Apa fungsi kulkas dalam kehidupan sehari-hari?",
+options:["Memanaskan makanan","Mendinginkan dan menyimpan makanan","Mencuci pakaian","Mengeringkan sepatu"],
+answer:1,
+explanation:"Kulkas membantu menjaga makanan tetap dingin dan memperlambat kerusakan makanan."
+},
+
+{
+category:"Keuangan",
+question:"Apa yang dimaksud dengan kebutuhan primer?",
+options:["Kebutuhan pokok manusia","Barang mewah","Barang koleksi","Hiburan tambahan"],
+answer:0,
+explanation:"Kebutuhan primer merupakan kebutuhan dasar seperti makanan, pakaian, dan tempat tinggal."
+},
+
+{
+category:"Kesehatan",
+question:"Apa manfaat melakukan aktivitas fisik secara teratur?",
+options:["Menurunkan kebugaran","Menjaga kesehatan dan kebugaran tubuh","Membuat tubuh selalu lelah","Mengurangi kebutuhan air"],
+answer:1,
+explanation:"Aktivitas fisik teratur membantu menjaga kesehatan jantung, otot, dan kebugaran."
+},
+
+{
+category:"Teknologi",
+question:"Apa kepanjangan dari USB?",
+options:["Universal Serial Bus","United System Board","User Service Box","Universal Software Base"],
+answer:0,
+explanation:"USB adalah singkatan dari Universal Serial Bus, teknologi untuk menghubungkan perangkat."
+},
+
+{
+category:"Lingkungan",
+question:"Mengapa tanaman perlu mendapatkan sinar matahari?",
+options:["Untuk membantu proses fotosintesis","Agar daunnya selalu basah","Untuk mengubah tanah menjadi air","Agar tidak membutuhkan air"],
+answer:0,
+explanation:"Sinar matahari merupakan salah satu sumber energi dalam proses fotosintesis."
+},
+
+{
+category:"Kehidupan Sehari-hari",
+question:"Jika kamu terlambat datang ke kelas, tindakan yang tepat adalah?",
+options:["Menyalahkan orang lain","Masuk tanpa izin","Meminta izin dan menjelaskan dengan sopan","Pulang kembali"],
+answer:2,
+explanation:"Meminta izin dan menjelaskan keadaan dengan sopan menunjukkan sikap tanggung jawab."
+},
+
+{
+category:"Pengetahuan Umum",
+question:"Dalam satu minggu terdapat berapa hari?",
+options:["5 hari","6 hari","7 hari","8 hari"],
+answer:2,
+explanation:"Satu minggu terdiri dari tujuh hari."
+}
+
+];
+
+
+// VARIABEL PERMAINAN
+let gameQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let correct = 0;
+let wrong = 0;
+let timeLeft = 20;
+let timer;
+let answered = false;
+
+
+// MENGACAK SOAL
+function shuffle(array) {
+    let newArray = [...array];
+
+    for (let i = newArray.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [newArray[i], newArray[j]] =
+        [newArray[j], newArray[i]];
+    }
+
+    return newArray;
+}
+
+
+// PINDAH HALAMAN
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+
+// MEMULAI GAME
+function startGame() {
+
+    gameQuestions = shuffle(questions).slice(0, 10);
+
+    currentQuestion = 0;
+    score = 0;
+    correct = 0;
+    wrong = 0;
+
+    showScreen("quiz");
+    loadQuestion();
+}
+
+
+// MENAMPILKAN SOAL
+function loadQuestion() {
+
+    clearInterval(timer);
+
+    answered = false;
+    timeLeft = 20;
+
+    let q = gameQuestions[currentQuestion];
+
+    document.getElementById("number").innerText =
+        `Soal ${currentQuestion + 1}/10`;
+
+    document.getElementById("timer").innerText =
+        `⏱️ ${timeLeft}`;
+
+    document.getElementById("score").innerText =
+        `Skor: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${(currentQuestion / 10) * 100}%`;
+
+    document.getElementById("category").innerText =
+        "📚 KATEGORI: " + q.category;
+
+    document.getElementById("question").innerText =
+        q.question;
+
+    document.getElementById("feedback").className = "feedback";
+
+    document.getElementById("nextBtn").classList.remove("show");
+
+    let optionsHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        optionsHTML += `
+            <button class="option"
+                onclick="checkAnswer(${index})">
+                ${String.fromCharCode(65 + index)}. ${option}
+            </button>
+        `;
+
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+
+    startTimer();
+}
+
+
+// TIMER
+function startTimer() {
+
+    timer = setInterval(() => {
+
+        timeLeft--;
+
+        document.getElementById("timer").innerText =
+            `⏱️ ${timeLeft}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            checkAnswer(-1);
+        }
+
+    }, 1000);
+}
+
+
+// MEMERIKSA JAWABAN
+function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    clearInterval(timer);
+
+    let q = gameQuestions[currentQuestion];
+
+    let buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === q.answer) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.answer) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    let feedback = document.getElementById("feedback");
+
+    if (selected === q.answer) {
+
+        score += 10;
+        correct++;
+
+        feedback.style.background = "#d8f8e5";
+        feedback.style.color = "#176b42";
+
+        feedback.innerHTML =
+            "✅ <b>Jawaban Benar!</b><br>" + q.explanation;
+
+    } else {
+
+        wrong++;
+
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#b42332";
+
+        let message = selected === -1
+            ? "⏰ <b>Waktu Habis!</b>"
+            : "❌ <b>Jawaban Kurang Tepat!</b>";
+
+        feedback.innerHTML =
+            message +
+            "<br>Jawaban benar: <b>" +
+            q.options[q.answer] +
+            "</b><br>" + q.explanation;
+
+    }
+
+    feedback.classList.add("show");
+
+    document.getElementById("score").innerText =
+        `Skor: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${((currentQuestion + 1) / 10) * 100}%`;
+
+    let nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.innerText =
+        currentQuestion === 9 ? "LIHAT HASIL 🏆" : "SOAL SELANJUTNYA →";
+
+    nextBtn.classList.add("show");
+}
+
+
+// SOAL SELANJUTNYA
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < 10) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+
+}
+
+
+// MENAMPILKAN HASIL
+function showResult() {
+
+    clearInterval(timer);
+
+    showScreen("result");
+
+    document.getElementById("finalScore").innerText =
+        score + "/100";
+
+    document.getElementById("correctCount").innerText =
+        correct;
+
+    document.getElementById("wrongCount").innerText =
+        wrong;
+
+    let message = "";
+    let icon = "";
+
+    if (score >= 90) {
+        icon = "🏆";
+        message = "Luar biasa! Pengetahuanmu sangat hebat!";
+    } else if (score >= 70) {
+        icon = "🥇";
+        message = "Hebat! Kamu memiliki pengetahuan yang baik!";
+    } else if (score >= 50) {
+        icon = "👏";
+        message = "Bagus! Terus tingkatkan pengetahuanmu!";
+    } else {
+        icon = "💪";
+        message = "Jangan menyerah! Belajar lagi dan coba kembali!";
+    }
+
+    document.getElementById("resultIcon").innerText = icon;
+
+    document.getElementById("resultMessage").innerText =
+        message;
+
+}
+
+
+// KEMBALI KE BERANDA
+function showHome() {
+
+    clearInterval(timer);
+    showScreen("home");
+
+}
+
+</script>
+
+</body>
+</html>
